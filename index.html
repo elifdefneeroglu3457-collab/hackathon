@@ -1,0 +1,698 @@
+
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cloth2life | Bilinç & Çözüm</title>
+  <meta name="description" content="Tekstil atıkları hakkında farkındalık ve çözüm odaklı içerikler. Upcycling örnekleri, veri göstergeleri, atölye takvimi ve iletişim." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --turquoise:#14b8a6;
+      --blue:#0ea5e9;
+      --green:#22c55e;
+      --orange:#f59e0b;
+      --text:#0f172a;
+      --muted:#475569;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --border:#e2e8f0;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    a{color:#0ea5e9;text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--border)}
+    .nav{max-width:var(--maxw);margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;letter-spacing:.2px;font-size:clamp(22px,3.2vw,34px);display:flex;align-items:center;gap:8px}
+    .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    .nav a{color:var(--text)}
+    .auth-actions{display:flex;align-items:center;gap:10px}
+    .auth-btn{padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-weight:600}
+
+    /* Layout */
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px 20px}
+    section{padding:28px 0}
+    h1{font-size:clamp(28px,4.5vw,44px);margin:10px 0 8px}
+    h2{font-size:clamp(22px,3.5vw,30px);margin:0 0 10px}
+    h3{font-size:18px;margin:6px 0 8px}
+    p{line-height:1.6}
+    .lead{color:var(--muted)}
+
+    /* Hero */
+    @keyframes blurFadeIn {0%{opacity:0;filter:blur(18px);letter-spacing:6px}60%{opacity:.9;filter:blur(6px)}100%{opacity:1;filter:blur(0);letter-spacing:0}}
+    .hero-welcome{display:grid;place-items:center;min-height:48vh;position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+    .hero-bg{position:absolute;inset:0;opacity:.08;background:
+      radial-gradient(circle at 20% 20%, var(--turquoise) 0 12%, transparent 13%),
+      radial-gradient(circle at 80% 30%, var(--blue) 0 10%, transparent 11%),
+      radial-gradient(circle at 50% 80%, var(--green) 0 14%, transparent 15%);
+      filter: blur(40px)}
+    .hero-welcome h1{position:relative;margin:0;font-size:clamp(40px,8vw,88px);font-weight:800;color:var(--text);animation: blurFadeIn 1.8s ease forwards}
+    .hero-sub{position:relative;margin-top:10px;color:var(--muted);animation: blurFadeIn 2.2s ease both}
+
+    /* Cards & grids */
+    .intro{display:grid;gap:18px;max-width:900px;margin:0 auto 16px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .src{margin-top:8px;font-size:14px}
+    .grid{display:grid;gap:18px}
+    @media(min-width:860px){.grid.cols-2{grid-template-columns:repeat(2,1fr)}.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+
+    /* Gallery */
+    .gallery{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);max-width:900px;margin:18px auto}
+    .gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+
+    /* Circles */
+    .circles-wrap{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;min-height:46vh;margin:20px auto}
+    .circle{width:240px;height:240px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(15,23,42,.12), 0 2px 6px rgba(0,0,0,.04)}
+    .circle.blue{background:var(--blue)}
+    .circle.green{background:var(--green)}
+    .circle.orange{background:var(--orange)}
+    .circle .num{font-weight:800;font-size:28px;color:#000}
+    .circle-caption{margin-top:10px;text-align:center;color:#000;font-weight:600}
+    .circle-col{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:12px}
+
+    /* KPIs */
+    .kpis{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+    @media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+    .kpi{background:#0f1a2b0d;border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}
+    .kpi .v{font-weight:800;font-size:28px}
+    .kpi .l{font-size:12px;color:var(--muted)}
+
+    /* Notice & price */
+    .price{font-weight:800;color:var(--orange)}
+    .notice{font-weight:800;color:#0f172a;background:#fff3cd;border:1px solid #facc15;padding:8px 10px;border-radius:10px;display:inline-block}
+
+    /* News */
+    .news{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+    @media(max-width:900px){.news{grid-template-columns:1fr}}
+    .news-card{background:#0f172a;color:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;padding:14px} .news-card h3{color:#fff} .news-card p{color:#e2e8f0} .news-card .news-meta span{color:#cbd5e1} 
+    .news-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.06)}
+    .news-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+    .news-card .p{padding:12px}
+    .news-card h3{margin:6px 0 6px;font-weight:800}
+    .news-meta{display:flex;gap:8px;align-items:center;color:#475569;font-weight:700}
+    .badge-date{background:#e2e8f0;border-radius:999px;padding:4px 8px;font-size:12px}
+
+    /* Table */
+    table{width:100%;border-collapse:collapse}
+    .schedule th,.schedule td{border-bottom:1px solid var(--border);padding:10px;text-align:left}
+    .schedule th{font-weight:800}
+
+    /* Comments */
+    .comments{display:grid;gap:14px}
+    .comment{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px}
+    .comment small{color:var(--muted)}
+    .comment-locked{background:#fff3f3;border:1px dashed #ef4444;color:#991b1b;padding:10px;border-radius:10px}
+
+    /* Map */
+    #map{width:100%;height:460px;border-radius:14px;border:1px solid var(--border);overflow:hidden}
+    .addr{margin-top:10px;font-weight:600}
+    .locate{margin-top:8px}
+      /* News modal */
+    .news-modal.modal{z-index:60}
+    .news-modal .modal-card{width:min(860px,95vw)}
+    .news-body{line-height:1.7;color:#334155}
+    .news-hero{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--border)}
+      /* Team */
+    .team{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+    @media(max-width:900px){.team{grid-template-columns:1fr}}
+    .member{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+    .member img{width:120px;height:120px;border-radius:999px;object-fit:cover;border:2px solid var(--border);margin:6px auto 10px;display:block}
+    .role{font-weight:800;color:#0f172a;background:#e2e8f0;border-radius:999px;display:inline-block;padding:4px 10px;margin-top:4px;font-size:12px}
+      /* FAQ */
+    .faq{display:grid;gap:16px;margin-top:16px}
+    .faq-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px}
+    .faq-item h3{margin:0 0 8px;font-size:18px;color:#0f172a}
+    .faq-item p{margin:0;color:#334155;line-height:1.6}
+      /* Anchor scroll fixes */
+    html{scroll-behavior:smooth}
+    section{scroll-margin-top:90px} /* sticky header yüksekliği için */
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="brand">♻️ cloth2life</div>
+      <ul>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#amaclar">Amaçlarımız</a></li>
+        <li><a href="#bagis">Bağış</a></li>
+        <li><a href=\"#iletisim\">İletişim</a></li>
+        <!-- <li><a href=\"#\" id=\"openAuth\">Giriş/Kayıt</a></li> -->
+        <li><a href=\"#konum\">Konum</a></li>
+        <li><a href=\"#sss\">SSS</a></li>
+        <li><a href="#takim">Takım</a></li>
+      </ul>
+      <div class="auth-actions">
+        <button type="button" class="auth-btn" id="openAuth">Giriş / Kayıt</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-welcome">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <h1>Hoş Geldiniz</h1>
+      <p class="hero-sub">Tekstil atıklarını sorunun ötesinde bir kaynağa dönüştürelim.</p>
+    </section>
+
+    <!-- Hakkımızda + hikaye + örnekler -->
+    <section id="hakkimizda" class="container">
+      <h1>Tekstil Atıklarının Dönüşümü İçin İlham Veren Örnekler</h1>
+      <p class="lead">Aşağıdaki iki girişim, atığı hammaddeye dönüştürmenin mümkün olduğunu gösteriyor. Anlatımlar ve bağlantılar bilgilendirme amaçlıdır.</p>
+      <div class="intro">
+        <article class="card">
+          <h2>Hikâyemiz & Kuruluş Sürecimiz</h2>
+          <p><strong>cloth2life</strong>, 2025 başında küçük bir öğrenci ekibinin “kullanılmayan her parça kumaş, yeni bir hayata dönüşebilir” fikriyle başladı. Mahalle toplama günlerinde biriken kıyafetleri ayrıştırırken şunu fark ettik: Sorun sadece atık değil, <em>bilgi ve erişim</em> eksikliği. Bu yüzden yenilikçi yaklaşımımızı iki eksende kurduk: <u>döngüsel tasarım</u> (upcycling atölyeleri, malzeme denemeleri) ve <u>açık veri</u> (toplanan kg, yeniden kullanım yüzdesi, su/CO₂ tasarrufu gibi metrikleri herkesin görebileceği bir gösterge paneli).</p>
+          <p>İlk prototipimiz; yerel tasarımcılarla 3 haftalık bir sprintte, eski denimleri akustik panellere dönüştüren bir atölye oldu. Bu site de o sürecin bir parçası: öğrendiklerimizi paylaşmak, katkı vermek isteyenlerle daha hızlı buluşmak için.</p>
+        </article>
+        <article class="card">
+          <h2>Fransa: Kıyafetlerden Tuğla (FabBRICK)</h2>
+          <p>Fransız mimar <strong>Clarisse Merlet</strong>, kullanılmış kıyafet liflerini ekolojik bir bağlayıcıyla karıştırıp kalıplarda sıkıştırarak dekoratif ve akustik paneller/tuğlalar üretiyor. Bu yöntem, atığı azaltırken iç mekânlarda yeniden kullanılabilir malzeme sunuyor.</p>
+          <div class="src">Kaynak video: <a href="https://www.youtube.com/watch?v=3UrBgMf1554" target="_blank" rel="noopener">This Architect Transforms Used Textiles Into Bricks</a></div>
+        </article>
+        <article class="card">
+          <h2>Kenya: Moda Atığını Değere Dönüştürmek</h2>
+          <p>Kenya’da bir girişim, ikinci el/üretim fazlası tekstil atıklarını ayırıp yeniden kullanarak çanta, aksesuar ve iplik gibi ürünlere dönüştürüyor; döngüsel ekonomi için yerel istihdam yaratıyor.</p>
+          <div class="src">Kaynak video: <a href="https://www.youtube.com/watch?v=T2C1Axws2OY" target="_blank" rel="noopener">How a Kenyan start‑up is up‑cycling fashion waste</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mini galeri -->
+    <section class="container" aria-label="Görseller">
+      <div class="gallery">
+        <img alt="Kumaş ruloları" src="https://tekstilhaber.com/wp-content/uploads/2025/07/giyim-moda-sektoru-iklim-krizini-tetikliyor.jpg"/>
+        <img alt="Dikiş atölyesi" src="https://tekstilhaber.com/wp-content/uploads/2025/02/7f35c2658e.jpg"/>
+        <img alt="Dikiş atölyesi" src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop"/>
+      </div>
+    </section>
+
+    <!-- Problem: sayaçlı daireler -->
+    <section id="problem" class="container">
+      <div class="circles-wrap">
+        <div class="circle-col">
+          <div class="circle blue"><div class="num" id="n1">1.000.000</div></div>
+          <div class="circle-caption">Yıllık tekstil atığı (adet)</div>
+        </div>
+        <div class="circle-col">
+          <div class="circle green"><div class="num" id="n2">1.000</div></div>
+          <div class="circle-caption">Pamuklu tişört için kullanılan su (L)</div>
+        </div>
+        <div class="circle-col">
+          <div class="circle orange"><div class="num" id="n3">100.000</div></div>
+          <div class="circle-caption">Sentetik yıkamada mikrofiber salınımı (adet)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Amaçlar -->
+    <section id="amaclar" class="container">
+      <h2>Amaçlarımız</h2>
+      <p class="lead">Farkındalık yaratmak, toplama/ayırma ağlarını büyütmek ve upcycling atölyeleri ile atığı kaynağa çevirmek.</p>
+    </section>
+
+    <!-- Kullanıcı seçenekleri -->
+    <section id="planlar" class="container">
+      <h2>Kullanıcı Seçenekleri</h2>
+      <div class="grid cols-2" style="margin-top:12px">
+        <div class="card">
+          <h3>Tasarla → Kazak Üretelim</h3>
+          <p>Kullanıcıların tasarladığı kazakları üst düzey geri dönüşüm kriterleriyle, düşük karbon ayak izi odağında üretiyoruz.</p>
+          <p><span class="price">1799 TL</span> karşılığında tasarımınız üretime alınır.</p>
+          <p>İsterseniz +<span class="price">500 TL</span> ile ürünü <strong>siz satın alırsınız</strong> veya atölyemize <strong>bağışlayıp</strong> diğer kullanıcılar için dolaşıma sokabiliriz.</p>
+          <p class="notice">Ücret/abonelik için lütfen <a href="#iletisim">bize ulaşın</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Abonelik & Kiralama</h3>
+          <p>Atölyemizde, geri dönüştürülebilir ve dönüşüm atıklarından yapılmış kıyafetleri <strong>abonelik</strong> ve <strong>kiralama</strong> modeliyle sunuyoruz.</p>
+          <ul class="lead" style="margin:0 0 0 18px">
+            <li>Sezonluk kapsül koleksiyon</li>
+            <li>Bakım/onarım dâhil</li>
+            <li>İade → yeniden kullanım döngüsü</li>
+          </ul>
+          <p class="notice">Abonelik/kiralama planları için <a href="#iletisim">bize ulaşın</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bağış etkisi -->
+    <section id="bagis" class="container">
+      <h2>Bağış & Destek</h2>
+      <p class="lead">cloth2life'ı üç farklı yolla destekleyebilirsiniz. Fiyatlar temsilîdir; stok ve modele göre güncellenebilir.</p>
+      <div class="grid cols-3" style="margin-top:12px">
+        <!-- 1) Tasarla → Üretelim -->
+        <div class="card">
+          <h3>Tasarla → Kazak Üretelim</h3>
+          <p>Kendi tasarımını, düşük karbon ayak izi odaklı üretimle hayata geçiriyoruz.</p>
+          <ul style="margin:0 0 10px 18px">
+            <li><strong class="price">1799 TL</strong> → üretim</li>
+            <li>Ek <strong class="price">500 TL</strong> → <strong>satın al</strong> ya da <strong>atölyeye bağışla</strong></li>
+          </ul>
+          <p class="notice">Detay ve ödeme için <a href="#iletisim">bize ulaşın</a>.</p>
+        </div>
+
+        <!-- 2) Kiralama -->
+        <div class="card">
+          <h3>Kiralama Sistemi</h3>
+          <p>Atölyedeki geri dönüştürülmüş parçaları sezonluk/etkinliklik kullan.</p>
+          <p><strong class="price">699 TL</strong>'den başlayan fiyatlarla.</p>
+          <p class="notice">Kiralama planı ve uygunluk için <a href="#iletisim">bize ulaşın</a>.</p>
+        </div>
+
+        <!-- 3) Abonelik -->
+        <div class="card">
+          <h3>Abonelik</h3>
+          <ul style="margin:0 0 10px 18px">
+            <li><strong class="price">1 Aylık: 4.000 TL</strong></li>
+            <li><strong class="price">3 Aylık: 10.000 TL</strong>'den başlayan fiyatlarla</li>
+          </ul>
+          <p class="notice">Paket içeriği ve teslimat için <a href="#iletisim">bize ulaşın</a>.</p>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:8px;font-size:12px">Not: Fiyatlar temsilîdir; nihai tutar tasarım/beden/üretim detaylarına göre değişebilir.</p>
+    </section>
+
+    <!-- Müşteri çalışmaları + atölye takvimi -->
+    <section class="container" id="calismalar">
+      <h2>Müşteri Çalışmaları</h2>
+      <p class="lead">Kullanıcılarımızın tasarlayıp ürettiği kazaklar ve upcycling örnekleri.</p>
+      <div class="gallery" style="max-width:100%" aria-label="Müşteri görselleri">
+        <img alt="Kazak 1" src="https://www.yeniisfikirleri.net/wp-content/uploads/2013/05/butik1.jpg"/>
+        <img alt="Kazak 2" src="https://sifiratik.co/wp-content/uploads/2019/09/Sustainable-Fashion-1.jpg"/>
+        <img alt="Dikiş detayı" src="https://st3.depositphotos.com/3917667/32235/i/450/depositphotos_322356252-stock-photo-women-addicted-of-sales-and.jpg"/>
+      </div>
+      <h3 style="margin-top:18px">Atölye Takvimi</h3>
+      <table class="schedule" aria-label="Atölye Takvimi">
+        <thead>
+          <tr><th>Tarih</th><th>Başlık</th><th>Kontenjan</th><th>Durum</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>12 Ekim</td><td>Kazak Upcycling 101</td><td>20</td><td>Açık</td></tr>
+          <tr><td>26 Ekim</td><td>Denim → Akustik Panel</td><td>15</td><td>Bekleme Listesi</td></tr>
+          <tr><td>09 Kasım</td><td>Onarım Kafesi</td><td>25</td><td>Açık</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Haberler (görselli) -->
+    <section class="container" id="haberler">
+      <h2>Haberler</h2>
+      <div class="news">
+        <article class=\"news-card\"$1>
+          <div class=\"p\">
+            <div class="news-meta"><span class="badge-date">12 Eki</span><span>Atölye</span></div>
+            <h3>Upcycling Kazak Atölyesi Kayıtları Açıldı</h3>
+            <p>Eski denim ve kazaklardan yeni parçalar yapmayı öğrenin. Kontenjan sınırlı.</p>
+          </div>
+        </article>
+
+        <article class=\"news-card\"$1>
+          <div class=\"p\">
+            <div class="news-meta"><span class="badge-date">28 Eyl</span><span>Dünyadan</span></div>
+            <h3>Mycelium Paneller Saha Testinde</h3>
+            <p>Tekstil atığından beslenen misel tabanlı paneller, akustik performans için ölçümleniyor.</p>
+          </div>
+        </article>
+
+        <article class=\"news-card\"$1>
+          <div class=\"p\">
+            <div class="news-meta"><span class="badge-date">05 Eyl</span><span>Topluluk</span></div>
+            <h3>Kayseri Temizlik & Toplama Günü</h3>
+            <p>Mahalle buluşmasında 420 kg tekstil toplandı. Hepsini ayrıştırıp döngüye sokuyoruz.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kullanıcı Yorumları -->
+    <section class="container" id="yorumlar">
+      <h2>Kullanıcı Yorumları</h2>
+      <div class="comments" id="commentList">
+        <div class="comment"><strong>Zeynep A.</strong> <small>• Kayseri</small><p>Abonelik paketinde gelen parçaların kalitesi beklentimin üstünde. Onarım hizmeti çok faydalı.</p></div>
+        <div class="comment"><strong>Can B.</strong> <small>• Ankara</small><p>Kiralama modelini düğün için kullandım, tertemiz ve zamanında teslim edildi.</p></div>
+        <div class="comment"><strong>Elif K.</strong> <small>• İstanbul</small><p>Tasarladığım kazak tam istediğim gibi oldu. +500 TL ile satın aldım, çok memnunum.</p></div>
+      </div>
+      <form class="card" id="commentForm" style="margin-top:12px" action="#" method="post">
+        <h3>Yorum Ekle</h3>
+        <div class="form-grid">
+          <input type="text" id="yorumAd" name="ad" placeholder="Ad Soyad" required>
+          <input type="text" id="yorumSehir" name="sehir" placeholder="Şehir">
+          <textarea id="yorumMetin" name="yorum" rows="4" placeholder="Deneyiminizi yazın" required style="padding:12px;border-radius:10px;border:1px solid var(--border)"></textarea>
+          <button class="auth-btn" type="submit">Gönder</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- İletişim -->
+    <section id="iletisim" class="container">
+      <h2>İletişim</h2>
+      <p class="lead">Sorularınız, çözüm/işbirliği fikirleriniz veya acil durumlar için bize ulaşın.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Hızlı Bilgiler</h3>
+          <p><strong>E‑posta:</strong> <span title="IDN mail adresi">cloth2life@dönüşüm.com</span><br>
+             <strong>Telefon:</strong> <a href="tel:+905554443399">+90 555 444 33 99</a></p>
+          <p class="muted">Hafta içi 10:00–18:00. Toplama günlerinde WhatsApp hattı aktif olur.</p>
+        </div>
+        <form class="card" action="#" method="post">
+          <h3>Bize Yazın</h3>
+          <label for="ad">Ad Soyad</label>
+          <input id="ad" name="ad" type="text" required style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#fff;color:#0f172a;margin:6px 0 10px"/>
+          <label for="emailc">E‑posta</label>
+          <input id="emailc" name="email" type="email" required style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#fff;color:#0f172a;margin:6px 0 10px"/>
+          <label for="mesaj">Mesajınız</label>
+          <textarea id="mesaj" name="mesaj" rows="4" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#fff;color:#0f172a;margin:6px 0 14px" placeholder="Merhaba cloth2life ekibi…"></textarea>
+          <button class="auth-btn" type="submit">Gönder</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Konum -->
+    <section id="konum" class="container">
+      <h2>Konum</h2>
+      <p class="lead">Kayseri – Cumhuriyet Meydanı civarı.</p>
+      <div id="map" aria-label="Harita"></div>
+      <p><button class="auth-btn locate" id="locateMe" type="button">Konumumu Göster</button></p>
+      <p class="addr">Adres: Cumhuriyet Meydanı, Melikgazi / Kayseri</p>
+    </section>
+      <section id="takim" class="container">
+      <h2>Takım</h2>
+      <p class="lead">cloth2life'ı büyüten çekirdek ekip.</p>
+      <div class="team">
+        <div class="member">
+          <img alt="Yönetici portresi" src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=600&auto=format&fit=crop"/>
+          <h3>Selin Yılmaz</h3>
+          <div class="role">Yönetici</div>
+          <p>Malzeme inovasyonu ve topluluk projeleri lideri. Döngüsel tasarım ve açık veri savunucusu.</p>
+        </div>
+        <div class="member">
+          <img alt="Ekip üyesi portresi" src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=600&auto=format&fit=crop"/>
+          <h3>Mert Kaya</h3>
+          <div class="role">Üretim</div>
+          <p>Atölye süreçleri, kalite ve modüler kalıp geliştirme. Onarım kafesi moderatörü.</p>
+        </div>
+        <div class="member">
+          <img alt="Ekip üyesi portresi" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&auto=format&fit=crop"/>
+          <h3>Aylin Demir</h3>
+          <div class="role">Topluluk</div>
+          <p>Toplama günleri, eğitim içerikleri ve abonelik/kiralama program koordinasyonu.</p>
+        </div>
+      </div>
+    </section>
+
+      <section id="sss" class="container">
+      <h2>Sıkça Sorulan Sorular (SSS)</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Kazak üretiminde kullanılan malzemeler geri dönüştürülmüş mü?</h3>
+          <p>Evet, kullandığımız kumaş ve ipliklerin büyük kısmı geri dönüştürülmüş tekstil atıklarından üretilir. Bu sayede karbon ayak izimizi en aza indiriyoruz.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Kiralama sisteminde kıyafetleri nasıl temizliyorsunuz?</h3>
+          <p>Kiralama sonrası tüm ürünler profesyonel ekibimiz tarafından hijyenik koşullarda yıkanır ve onarılır. Sonrasında tekrar kullanım için hazır hale getirilir.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Abonelik sisteminde hangi ürünler yer alıyor?</h3>
+          <p>Abonelik paketlerinde dönüştürülmüş kazaklar, gömlekler ve aksesuarlar bulunur. Paketler aylık ya da üç aylık sürelerle değişebilir.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Tasarladığım ürünü gerçekten kendim kullanabilecek miyim?</h3>
+          <p>Evet, 1799 TL üretim bedeline ek olarak 500 TL ödediğinizde ürünü size teslim ediyoruz. İsterseniz bu ürünü atölyemize bağışlayarak başka müşterilerin kullanımına da sunabilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">© 2025 cloth2life</div>
+    <p style=\"text-align:center;font-size:13px;color:#64748b;margin-top:20px\">© 2025 cloth2life. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- Sayaç animasyonu + Auth + Harita -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Navbar anchor linkleri: #konum ve #iletisim düzgün scroll yapsın
+    const nav = document.querySelector('nav.nav');
+    if(nav){
+      nav.addEventListener('click', (e)=>{
+        const a = e.target.closest('a[href^="#"]');
+        if(a){
+          const id = a.getAttribute('href');
+          const target = document.querySelector(id);
+          if(target){
+            e.preventDefault();
+            target.scrollIntoView({behavior:'smooth', block:'start'});
+          }
+        }
+      });
+    }
+    // --- Sayaçlar: bölüme her girişte tetiklenir, hızlanarak (ease-in) artar ---
+    const fmt = new Intl.NumberFormat('tr-TR');
+    const counters = [
+      { el: document.getElementById('n1'), start: 1_000_000, end: 92_000_000 },
+      { el: document.getElementById('n2'), start: 1_000, end: 2_700 },
+      { el: document.getElementById('n3'), start: 100_000, end: 700_000 },
+    ];
+
+    const DURATION = 1600; // ms
+    let rafId = null;      // aktif animasyon frame id
+    let startTs = null;    // animasyon başlangıç zamanı
+    let running = false;   // şu an oynuyor mu
+
+    function setToStart(){
+      counters.forEach(c=> c.el.textContent = fmt.format(c.start));
+    }
+    setToStart();
+
+    function easeInCubic(p){ return p*p*p; }
+
+    function animate(ts){
+      if(startTs === null) startTs = ts;
+      const p = Math.min((ts - startTs) / DURATION, 1);
+      const ease = easeInCubic(p);
+      counters.forEach(c => {
+        const val = Math.round(c.start + (c.end - c.start) * ease);
+        c.el.textContent = fmt.format(val);
+      });
+      if(p < 1){ rafId = requestAnimationFrame(animate); }
+      else { running = false; rafId = null; startTs = null; }
+    }
+
+    function startCounters(){
+      if(running) return;
+      running = true; startTs = null;
+      if(rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(animate);
+    }
+
+    // Görünürlük gözlemi: bölüm viewport'un ~%60'ı kadarı görünür olunca başlat, çıkınca sıfırla
+    const problemSection = document.getElementById('problem');
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ startCounters(); }
+          else { if(rafId) cancelAnimationFrame(rafId); running=false; startTs=null; setToStart(); }
+        });
+      }, { threshold: 0.6 });
+      io.observe(problemSection);
+    } else {
+      // Eski tarayıcılar için fallback
+      function onScroll(){
+        const r = problemSection.getBoundingClientRect();
+        const mid = window.innerHeight * 0.5;
+        const visible = r.top < mid && r.bottom > mid;
+        if(visible) startCounters(); else { if(rafId) cancelAnimationFrame(rafId); running=false; startTs=null; setToStart(); }
+      }
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    }
+
+    // --- Auth modal & tabs (tıkla-aç) ---
+    let isLoggedIn = false;
+    function unlockComments(){
+      const commentForm = document.getElementById('commentForm');
+      const commentLock = document.getElementById('commentLock');
+      if(commentForm && commentLock){ commentForm.style.display='block'; commentLock.style.display='none'; }
+    }
+    function buildModal(){
+      let m = document.getElementById('authModal');
+      if(m) return m;
+      m = document.createElement('div');
+      m.className = 'modal';
+      m.id = 'authModal';
+      m.innerHTML = `
+        <div class="modal-card" role="dialog" aria-modal="true">
+          <div class="tabs">
+            <button class="tab active" id="tabLogin">Giriş</button>
+            <button class="tab" id="tabSignup">Kayıt Ol</button>
+          </div>
+          <div id="loginForm">
+            <div class="form-grid">
+              <input type="text" placeholder="İsim Soyisim" required>
+              <input type="email" placeholder="E-posta" required>
+              <input type="password" placeholder="Şifre" required>
+              <button class="auth-btn" type="button" id="loginBtn">Giriş Yap</button>
+            </div>
+          </div>
+          <div id="signupForm" style="display:none">
+            <div class="form-grid">
+              <input type="text" placeholder="İsim Soyisim" required>
+              <input type="email" placeholder="E-posta" required>
+              <input type="password" placeholder="Şifre" required>
+              <button class="auth-btn" type="button" id="signupBtn">Kayıt Ol</button>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(m);
+      const tabLogin = m.querySelector('#tabLogin');
+      const tabSignup = m.querySelector('#tabSignup');
+      const loginForm = m.querySelector('#loginForm');
+      const signupForm = m.querySelector('#signupForm');
+      tabLogin.addEventListener('click', ()=>{ tabLogin.classList.add('active'); tabSignup.classList.remove('active'); loginForm.style.display='block'; signupForm.style.display='none'; });
+      tabSignup.addEventListener('click', ()=>{ tabSignup.classList.add('active'); tabLogin.classList.remove('active'); loginForm.style.display='none'; signupForm.style.display='block'; });
+      m.addEventListener('click', (e)=>{ if(e.target === m) m.classList.remove('open'); });
+      m.querySelector('#loginBtn').addEventListener('click', ()=>{ isLoggedIn = true; m.classList.remove('open'); unlockComments(); });
+      m.querySelector('#signupBtn').addEventListener('click', ()=>{ isLoggedIn = true; m.classList.remove('open'); unlockComments(); });
+      return m;
+    }
+    const openAuth = document.getElementById('openAuth');
+    if(openAuth){ openAuth.addEventListener('click', ()=>{ buildModal().classList.add('open'); }); }
+    const openAuthFromComment = document.getElementById('openAuthFromComment');
+    if(openAuthFromComment){ openAuthFromComment.addEventListener('click', (e)=>{ e.preventDefault(); buildModal().classList.add('open'); }); }
+
+    // --- Leaflet Map + kırmızı işaretçi + GPS ---
+    function initMap(){
+      const lat = 38.7225, lon = 35.4875; // Kayseri Cumhuriyet Meydanı çevresi (temsilî)
+      const map = L.map('map', {scrollWheelZoom:false}).setView([lat, lon], 16);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map);
+
+      // Kırmızı işaretçi (atölye)
+      const redIcon = new L.Icon({
+        iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+        shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+        iconSize: [25,41], iconAnchor:[12,41], popupAnchor:[1,-34], shadowSize:[41,41]
+      });
+      L.marker([lat, lon], {icon:redIcon}).addTo(map).bindPopup('cloth2life atölye (temsilî)').openPopup();
+
+      // GPS: Leaflet locate() ile, HTTPS / localhost / 127.0.0.1 koşulu
+      const btn = document.getElementById('locateMe');
+      const isSecure = window.isSecureContext || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if(btn){
+        btn.addEventListener('click', async ()=>{
+          if(!isSecure){
+            alert('GPS için sayfayı HTTPS üzerinden veya localhost/127.0.0.1 ile açın.');
+            return;
+          }
+          if(!('geolocation' in navigator)){
+            alert('Tarayıcınız konum servisini desteklemiyor.');
+            return;
+          }
+          // Permissions API ile durum kontrolü (desteklenirse)
+          try{
+            if(navigator.permissions && navigator.permissions.query){
+              const st = await navigator.permissions.query({name:'geolocation'});
+              if(st.state === 'denied'){
+                alert('Konum izni engellenmiş görünüyor. Tarayıcı ayarlarından izin verin.');
+                return;
+              }
+            }
+          }catch(_e){}
+
+          // Leaflet locate: success/error eventleri
+          map.locate({setView:true, maxZoom:16, enableHighAccuracy:true, timeout:10000});
+        });
+      }
+
+      map.on('locationfound', (e)=>{
+        const you = L.circleMarker(e.latlng, {radius:8, color:'#ef4444'}).addTo(map);
+        you.bindPopup('Şu anki konumunuz').openPopup();
+      });
+      map.on('locationerror', (err)=>{
+        alert('Konum alınamadı: ' + (err.message || 'Bilinmeyen hata'));
+      });
+    }
+    function ensureMap(){
+      if(typeof L === 'undefined'){
+        const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(link);
+        const script = document.createElement('script'); script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; script.onload = initMap; document.body.appendChild(script);
+      } else { initMap(); }
+    }
+    ensureMap();
+
+    // --- Basit Yorum Ekleme (frontend) ---
+    const cForm = document.getElementById('commentForm');
+    const cList = document.getElementById('commentList');
+    if(cForm && cList){
+      cForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = (document.getElementById('yorumAd').value || '').trim();
+        const city = (document.getElementById('yorumSehir').value || '').trim();
+        const text = (document.getElementById('yorumMetin').value || '').trim();
+        if(!name || !text){ return; }
+        const wrap = document.createElement('div');
+        wrap.className = 'comment';
+        const strong = document.createElement('strong');
+        strong.textContent = name;
+        const small = document.createElement('small');
+        small.textContent = city ? ` • ${city}` : '';
+        const p = document.createElement('p');
+        p.textContent = text;
+        wrap.appendChild(strong); wrap.appendChild(document.createTextNode(' ')); wrap.appendChild(small); wrap.appendChild(p);
+        // En üste ekle
+        cList.insertBefore(wrap, cList.firstChild);
+        cForm.reset();
+      });
+    }
+  });
+  // Haber kartı → detay modal
+  const newsCards = document.querySelectorAll('.news-card');
+  function openNewsModal(data){
+    let m = document.getElementById('newsModal');
+    if(!m){
+      m = document.createElement('div');
+      m.className = 'modal news-modal';
+      m.id = 'newsModal';
+      m.innerHTML = `
+        <div class="modal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h2 id="newsTitle" style="margin:0"></h2>
+            <button class="auth-btn" id="closeNews">Kapat</button>
+          </div>
+          <img id="newsImg" class="news-hero" alt="Haber görseli"/>
+          <p class="news-body"><small id="newsMeta" style="font-weight:700;color:#475569"></small></p>
+          <div class="news-body" id="newsBody"></div>
+        </div>`;
+      document.body.appendChild(m);
+      m.addEventListener('click', (e)=>{ if(e.target === m) m.classList.remove('open'); });
+      m.querySelector('#closeNews').addEventListener('click', ()=> m.classList.remove('open'));
+    }
+    m.querySelector('#newsTitle').textContent = data.title;
+    m.querySelector('#newsImg').src = data.img;
+    m.querySelector('#newsMeta').textContent = `${data.date} • ${data.tag}`;
+    m.querySelector('#newsBody').textContent = data.body;
+    m.classList.add('open');
+  }
+  newsCards.forEach(card=>{
+    card.addEventListener('click', ()=>{
+      openNewsModal({
+        title: card.dataset.title,
+        date: card.dataset.date,
+        tag: card.dataset.tag,
+        img: card.dataset.img,
+        body: card.dataset.body
+      });
+    });
+  });
+</script>
+</body>
+</html>
